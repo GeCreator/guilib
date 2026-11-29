@@ -15,6 +15,7 @@
 ---   self.guilib.on("box", hash('mouse_wheel_up'), function() print("mouse wheel up") end)
 ---   self.guilib.on("box", hash('mouse_wheel_down'), function() print("mouse wheel down") end)
 ---   self.guilib.on("box", hash('key_space'), function() log("key_space") end)
+---   self.guilib.on(nil, hash('text'), function(e) pprint(e.text) end)
 --- end
 --- function on_input(self, action_id, action)
 ---   return self.guilib.on_input(action_id, action)

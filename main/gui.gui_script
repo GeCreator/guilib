@@ -54,6 +54,8 @@ function init(self)
   self.guilib.on("box_mouse_wheel", hash('mouse_wheel_down'), function() log("mouse wheel down") end)
   --- key space
   self.guilib.on("box_key_space", hash('key_space'), function() log("key_space") end)
+  --- global listener
+  self.guilib.on(nil, hash('text'), function(e) pprint(e.text) end)
 
   self.guilib.dump()
 end
