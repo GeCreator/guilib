@@ -4,6 +4,7 @@ local log_text_list = {}
 local log_counter = 0
 local log_previous_text = nil
 local function log(text)
+  print(text)
   if log_previous_text == text then
     log_counter = log_counter + 1
     log_text_list[1] = string.format("%s (%d)", text, log_counter)

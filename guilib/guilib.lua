@@ -1,4 +1,4 @@
---- GUILIB v.0.1
+--- GUILIB v0.4
 --- USAGE:
 --- function init(self)
 ---   msg.post(".", "acquire_input_focus")
@@ -95,10 +95,6 @@ local function create_element(p_node)
           is_pressed = true
           catched = call_event(element, element.actions.pressed, action)
         end
-      else
-        if action.pressed then
-          call_event(element, element.actions.click_outside, action)
-        end
       end
     end
     if element.actions[action_id] then
@@ -113,6 +109,12 @@ local function create_element(p_node)
     return catched
   end
 
+
+  element.check_click_outside = function(action)
+    if not gui.pick_node(element.node, action.x, action.y) and action.pressed then
+      call_event(element, element.actions.click_outside, action)
+    end
+  end
   return element
 end
 ---@return GuiLib
@@ -149,6 +151,12 @@ return function()
     if global_action[action_id] then
       local result = global_action[action_id](action)
       if result ~= nil then return result end
+    end
+
+    if action_id == TOUCH_ACTION then
+      for _, el in ipairs(elements) do
+        el.check_click_outside(action)
+      end
     end
 
     for _, el in ipairs(elements) do
