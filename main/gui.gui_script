@@ -11,7 +11,7 @@ local function log(text)
     log_counter = 1
     log_previous_text = text
     table.insert(log_text_list, 1, text)
-    if #log_text_list>10 then
+    if #log_text_list > 10 then
       log_text_list[#log_text_list] = nil
     end
   end
@@ -24,7 +24,11 @@ function init(self)
   msg.post(".", "acquire_input_focus")
   self.guilib = GuiLib()
   --- touch
-  self.guilib.on("box_touch", hash("touch"), function(e) pprint(e) log(string.format("touch pressed=%s released=%s", e.pressed, e.released)) end)
+  self.guilib.on("box_touch", hash("touch"),
+    function(e)
+      pprint(e)
+      log(string.format("touch pressed=%s released=%s", e.pressed, e.released))
+    end)
   --- pressed
   self.guilib.on("box_pressed", "pressed", function() log("pressed") end)
   --- hold
@@ -34,8 +38,14 @@ function init(self)
   --- hover
   self.guilib.on("box_hover", "hover", function() log("Hover") end)
   --- enter/leave
-  self.guilib.on("box_enter_leave", "enter", function(e) gui.play_flipbook(e.node, "button2") log("Enter") end)
-  self.guilib.on("box_enter_leave", "leave", function(e) gui.play_flipbook(e.node, "button0") log("Leave") end)
+  self.guilib.on("box_enter_leave", "enter", function(e)
+    gui.play_flipbook(e.node, "button2")
+    log("Enter")
+  end)
+  self.guilib.on("box_enter_leave", "leave", function(e)
+    gui.play_flipbook(e.node, "button0")
+    log("Leave")
+  end)
   --- click_outside
   self.guilib.on("box_click_outside", "click_outside", function() log("click_outside") end)
   --- mouse wheel up/down
@@ -48,5 +58,5 @@ function init(self)
 end
 
 function on_input(self, action_id, action)
-  self.guilib.on_input(action_id, action)
+  return self.guilib.on_input(action_id, action)
 end

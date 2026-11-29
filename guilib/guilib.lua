@@ -1,6 +1,27 @@
+--- GUILIB v.0.1
+--- USAGE:
+--- function init(self)
+---   msg.post(".", "acquire_input_focus")
+---   self.guilib = GuiLib()
+---   self.guilib.on("box", "pressed", function() print("pressed") end)
+---   self.guilib.on("box", "hold", function() print("hold") end)
+---   self.guilib.on("box", "released", function() print("released") end)
+---   self.guilib.on("box", "hover", function() print("Hover") end)
+---   self.guilib.on("box", "enter", function(e) print("Enter") end)
+---   self.guilib.on("box", "leave", function(e) print("Leave") end)
+---   self.guilib.on("box", "click_outside", function() print("click_outside") end)
+---   use default input ...
+---   self.guilib.on("box", hash("touch"), function(e) print("touch") end))
+---   self.guilib.on("box", hash('mouse_wheel_up'), function() print("mouse wheel up") end)
+---   self.guilib.on("box", hash('mouse_wheel_down'), function() print("mouse wheel down") end)
+---   self.guilib.on("box", hash('key_space'), function() log("key_space") end)
+--- end
+--- function on_input(self, action_id, action)
+---   return self.guilib.on_input(action_id, action)
+--- end
+
 local TOUCH_ACTION = hash('touch')
 local pressed_action = {}
-
 local call_event = function(element, method, action)
   if method then
     action.node = element.node
@@ -100,8 +121,13 @@ return function()
   local guilib = {}
   local elements = {}
   local registered_elements = {}
+  local global_action = {}
 
   guilib.on = function(id, event, handler)
+    if id == nil then
+      global_action[event] = handler
+      return
+    end
     local node = __get_node(id)
     local node_id = gui.get_id(node)
     if not registered_elements[node_id] then
@@ -119,11 +145,17 @@ return function()
     elseif action.released then
       pressed_action[action_id] = nil
     end
+
+    if global_action[action_id] then
+      local result = global_action[action_id](action)
+      if result ~= nil then return result end
+    end
+
     for _, el in ipairs(elements) do
       local catched = el.on_input(action_id, action)
-      if catched ~=nil then return catched end
+      if catched ~= nil then return catched end
     end
-    return nil
+    return false
   end
 
   guilib.dump = function()
