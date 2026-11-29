@@ -163,16 +163,6 @@ Every handler receives the original Defold `action` table with a few additions:
 | `action.pressed`, `action.released` | Raw input state. |
 | `action.value` | Raw input value, when available. |
 
-```lua
-self.guilib.on("box", "released", function(action)
-  if action.is_picked then
-    print("clicked inside the box")
-  else
-    print("released outside the box")
-  end
-end)
-```
-
 ---
 
 ## Global handlers
@@ -235,9 +225,6 @@ function init(self)
 
   self.guilib.on("play", "released", function(action)
     gui.play_flipbook(action.node, "button_hover")
-    if action.is_picked then
-      print("play clicked")
-    end
   end)
 end
 
