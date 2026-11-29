@@ -120,16 +120,16 @@ self.guilib.dump()
 
 ## Events
 
-| Event | Fires when | Extra fields |
-| --- | --- | --- |
-| `pressed` | A primary press (mouse or touch) starts over the node. | |
-| `hold` | Every input update while the press is still held. | |
-| `released` | The held press is released. | `action.is_picked` — pointer was over the node at release. |
-| `enter` | The pointer moves onto the node. | |
-| `leave` | The pointer moves off the node. | |
-| `hover` | Every input update while the pointer is over the node. | |
-| `click_outside` | A press starts outside the node. | |
-| `hash("...")` | The matching input action occurs. | |
+| Event | Fires when |
+| --- | --- |
+| `pressed` | A primary press (mouse or touch) starts over the node. |
+| `hold` | Every input update while the press is still held. |
+| `released` | The held press is released. |
+| `enter` | The pointer moves onto the node. |
+| `leave` | The pointer moves off the node. |
+| `hover` | Every input update while the pointer is over the node. |
+| `click_outside` | A press starts outside the node. |
+| `hash("...")` | The matching input action occurs. |
 
 Custom actions that carry coordinates (`touch`, mouse buttons, mouse wheel) only fire
 when the pointer is over the node. Actions without coordinates (keyboard actions) fire
@@ -159,7 +159,6 @@ Every handler receives the original Defold `action` table with a few additions:
 | --- | --- |
 | `action.node` | The node that triggered the event. |
 | `action.pressed_action` | Table of currently pressed action ids. |
-| `action.is_picked` | Set on `released`: whether the pointer was over the node. |
 | `action.x`, `action.y` | Pointer position, when available. |
 | `action.pressed`, `action.released` | Raw input state. |
 | `action.value` | Raw input value, when available. |

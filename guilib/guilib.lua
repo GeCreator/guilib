@@ -82,7 +82,6 @@ local function create_element(p_node)
       end
     elseif action_id == TOUCH_ACTION then
       if is_pressed then
-        action.is_picked = gui.pick_node(element.node, action.x, action.y)
         if action.released then
           is_pressed = false
           call_event(element, element.actions.released, action)
